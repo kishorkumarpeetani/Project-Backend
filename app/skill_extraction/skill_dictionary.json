@@ -1,0 +1,72 @@
+{
+  "languages": [
+    "assembly script", "c", "c#", "c++", "clojure", "crystal", "css3",
+    "dart", "elixir", "elm", "erlang", "fortran", "go", "graphql",
+    "haskell", "html5", "java", "javascript", "julia", "kotlin",
+    "lua", "markdown", "nim", "objective-c", "ocaml", "perl",
+    "php", "powershell", "python", "r", "ruby", "rust",
+    "scala", "bash", "solidity", "swift", "typescript"
+  ],
+
+  "hosting_saas": [
+    "aws", "azure", "cloudflare", "digitalocean",
+    "firebase", "glitch", "google cloud", "heroku",
+    "netlify", "oracle cloud", "ovh", "render",
+    "scaleway", "vercel", "vultr", "linode"
+  ],
+
+  "frameworks_libraries": [
+    "angular", "angularjs", "react", "react native", "next.js",
+    "node.js", "express", "nestjs", "django", "flask",
+    "fastapi", "spring", "laravel", "rails",
+    "bootstrap", "tailwindcss", "chakra ui", "material ui",
+    "redux", "gatsby", "vue.js", "nuxt.js",
+    "jquery", "electron.js", "three.js",
+    "apache spark", "apache kafka", "apache hadoop",
+    "apollo graphql", "socket.io"
+  ],
+
+  "servers": [
+    "apache", "nginx", "gunicorn",
+    "apache tomcat", "jenkins"
+  ],
+
+  "databases_orm": [
+    "mongodb", "mysql", "postgresql",
+    "sqlite", "firebase", "redis",
+    "cassandra", "couchbase", "dynamodb",
+    "mariadb", "neo4j", "supabase",
+    "hibernate", "prisma", "sequelize"
+  ],
+
+  "design": [
+    "figma", "adobe xd", "adobe photoshop",
+    "adobe illustrator", "canva", "blender",
+    "sketch", "invision"
+  ],
+
+  "ml_dl": [
+    "machine learning", "deep learning", "nlp",
+    "tensorflow", "pytorch", "keras",
+    "scikit-learn", "pandas", "numpy",
+    "matplotlib", "mlflow"
+  ],
+
+  "ci_cd_vcs": [
+    "git", "github", "gitlab",
+    "github actions", "bitbucket",
+    "circleci", "travis ci"
+  ],
+
+  "testing": [
+    "jest", "mocha", "cypress",
+    "selenium", "playwright",
+    "testing library"
+  ],
+
+  "other_tools": [
+    "docker", "kubernetes", "postman",
+    "swagger", "terraform",
+    "ansible", "linux", "jira"
+  ]
+}
