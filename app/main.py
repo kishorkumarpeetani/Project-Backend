@@ -10,25 +10,36 @@ app = FastAPI()
 UPLOAD_FOLDER = "temp"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
+
+@app.get("/")
+def home():
+    return {"message": "AI Career Service Running 🚀"}
+
+
 @app.post("/extract-skills")
 async def extract_skills_api(file: UploadFile = File(...)):
     file_path = os.path.join(UPLOAD_FOLDER, file.filename)
 
-    # Save file temporarily
     with open(file_path, "wb") as buffer:
         shutil.copyfileobj(file.file, buffer)
 
     try:
         text = parse_resume(file_path)
+
+        if not text.strip():
+            return {"error": "No text extracted. Possibly scanned PDF."}
+
         skills = extract_skills(text)
 
         return {
             "message": "Skills extracted successfully",
-            "skills": skills
+            "skills": skills,
+            "total_skills_found": sum(len(v) for v in skills.values())
         }
 
     except Exception as e:
         return {"error": str(e)}
 
     finally:
-        os.remove(file_path)
+        if os.path.exists(file_path):
+            os.remove(file_path)

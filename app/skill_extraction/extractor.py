@@ -1,41 +1,53 @@
 import json
 import spacy
 import re
+from spacy.matcher import PhraseMatcher
 from collections import defaultdict
 
 nlp = spacy.load("en_core_web_sm")
 
-# Load skill dictionary
 with open("app/skill_extraction/skill_dictionary.json", "r") as f:
     SKILLS_DB = json.load(f)
 
+with open("app/skill_extraction/skill_aliases.json", "r") as f:
+    ALIASES = json.load(f)
+
+
 def clean_text(text):
     text = text.lower()
-    text = re.sub(r'[^a-zA-Z0-9\s+.#]', ' ', text)
+    text = text.replace(".", " ")
+    text = re.sub(r'[^a-zA-Z0-9\s+-]', ' ', text)
     return text
+
+
+def normalize_aliases(text):
+    for alias, actual in ALIASES.items():
+        pattern = r'\b' + re.escape(alias) + r'\b'
+        text = re.sub(pattern, actual, text)
+    return text
+
+
+def build_matcher():
+    matcher = PhraseMatcher(nlp.vocab, attr="LOWER")
+    for category, skills in SKILLS_DB.items():
+        patterns = [nlp(skill) for skill in skills]
+        matcher.add(category, patterns)
+    return matcher
+
 
 def extract_skills(text):
     text = clean_text(text)
+    text = normalize_aliases(text)
+
     doc = nlp(text)
+    matcher = build_matcher()
+    matches = matcher(doc)
 
-    extracted_skills = defaultdict(list)
+    extracted = defaultdict(set)
 
-    # Create list of tokens
-    tokens = [token.lemma_.lower() for token in doc]
+    for match_id, start, end in matches:
+        category = nlp.vocab.strings[match_id]
+        skill = doc[start:end].text
+        extracted[category].add(skill)
 
-    # Create bigrams (for "machine learning", "deep learning")
-    bigrams = [" ".join([tokens[i], tokens[i+1]]) 
-               for i in range(len(tokens)-1)]
-
-    all_terms = tokens + bigrams
-
-    for category, skills in SKILLS_DB.items():
-        for skill in skills:
-            if skill.lower() in all_terms:
-                extracted_skills[category].append(skill)
-
-    # Remove duplicates
-    for category in extracted_skills:
-        extracted_skills[category] = list(set(extracted_skills[category]))
-
-    return dict(extracted_skills)
+    return {k: list(v) for k, v in extracted.items()}

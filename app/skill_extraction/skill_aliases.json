@@ -1,0 +1,43 @@
+{
+  "reactjs": "react",
+  "react js": "react",
+  "react.js": "react",
+
+  "nodejs": "node js",
+  "node js": "node js",
+  "node.js": "node js",
+
+  "expressjs": "express",
+  "express js": "express",
+  "express.js": "express",
+
+  "nextjs": "next js",
+  "next js": "next js",
+  "next.js": "next js",
+
+  "vuejs": "vue js",
+  "vue js": "vue js",
+  "vue.js": "vue js",
+
+  "nuxtjs": "nuxt js",
+  "nuxt js": "nuxt js",
+  "nuxt.js": "nuxt js",
+
+  "threejs": "three js",
+  "three js": "three js",
+  "three.js": "three js",
+
+  "mongo": "mongodb",
+  "mongo db": "mongodb",
+
+  "postgres": "postgresql",
+  "psql": "postgresql",
+
+  "gcp": "google cloud",
+
+  "k8s": "kubernetes",
+
+  "sklearn": "scikit-learn",
+
+  "restful api": "rest api"
+}

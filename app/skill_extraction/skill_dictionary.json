@@ -4,7 +4,7 @@
     "dart", "elixir", "elm", "erlang", "fortran", "go", "graphql",
     "haskell", "html5", "java", "javascript", "julia", "kotlin",
     "lua", "markdown", "nim", "objective-c", "ocaml", "perl",
-    "php", "powershell", "python", "r", "ruby", "rust",
+    "php", "powershell", "python", "ruby", "rust",
     "scala", "bash", "solidity", "swift", "typescript"
   ],
 
@@ -16,14 +16,14 @@
   ],
 
   "frameworks_libraries": [
-    "angular", "angularjs", "react", "react native", "next.js",
-    "node.js", "express", "nestjs", "django", "flask",
+    "angular", "angularjs", "react", "react native", "next js",
+    "node js", "express", "nestjs", "django", "flask",
     "fastapi", "spring", "laravel", "rails",
     "bootstrap", "tailwindcss", "chakra ui", "material ui",
-    "redux", "gatsby", "vue.js", "nuxt.js",
-    "jquery", "electron.js", "three.js",
+    "redux", "gatsby", "vue js", "nuxt js",
+    "jquery", "electron js", "three js",
     "apache spark", "apache kafka", "apache hadoop",
-    "apollo graphql", "socket.io"
+    "apollo graphql", "socket io"
   ],
 
   "servers": [
